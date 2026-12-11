@@ -90,7 +90,7 @@ function buildLeagueSeries(
     }
     points.push({
       matchday: i + 1,
-      avgTotal: round2(sum / teams.length),
+      avgTotal: Math.round(sum / teams.length),
       leaderTotal: leader,
     });
   }

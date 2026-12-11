@@ -65,12 +65,12 @@ describe("buildLeagueComparison", () => {
     // current: md1 totals 60,30,15 (avg 35, leader 60); md2 cum 70,50,40 (avg 53.33, leader 70)
     expect(result.current.points).toEqual([
       { matchday: 1, avgTotal: 35, leaderTotal: 60 },
-      { matchday: 2, avgTotal: 53.33, leaderTotal: 70 },
+      { matchday: 2, avgTotal: 53, leaderTotal: 70 },
     ]);
     // previous recortado a 2 fechas, 3 equipos: md1 10,20,30 (avg 20, leader 30); md2 cum 50,30,50 (avg 43.33, leader 50)
     expect(result.previous.points).toEqual([
       { matchday: 1, avgTotal: 20, leaderTotal: 30 },
-      { matchday: 2, avgTotal: 43.33, leaderTotal: 50 },
+      { matchday: 2, avgTotal: 43, leaderTotal: 50 },
     ]);
   });
 
