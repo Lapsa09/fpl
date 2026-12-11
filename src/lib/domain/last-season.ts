@@ -73,6 +73,6 @@ export const LAST_SEASON_ALIASES: Record<string, string> = {
   dani: "daniel ron",
   mati: "matias pasiha",
   sca: "tomas scalella",
-  casso: "lautaro casso",
+  casso: "lauti casso",
   // seba: sin par en la temporada actual
 };
