@@ -5,6 +5,8 @@ import type { LeagueComparison, LeagueSeries, PersonComparison } from "@/lib/dom
 
 const CURRENT_COLOR = "#2dd4ff";
 const PREVIOUS_COLOR = "#f472d0";
+const LEADER_CURRENT_COLOR = "#ffc21a";
+const LEADER_PREVIOUS_COLOR = "#ff8a5c";
 const GRID_COLOR = "#c9b6ea";
 
 const CHART = { width: 720, height: 360, left: 56, right: 84, top: 24, bottom: 44 };
@@ -287,7 +289,19 @@ function ChartLegend({ lines, className }: { lines: ChartLine[]; className?: str
   );
 }
 
-function SummaryCard({ title, current, previous }: { title: string; current: number; previous: number }) {
+function SummaryCard({
+  title,
+  current,
+  previous,
+  currentColor = CURRENT_COLOR,
+  previousColor = PREVIOUS_COLOR,
+}: {
+  title: string;
+  current: number;
+  previous: number;
+  currentColor?: string;
+  previousColor?: string;
+}) {
   const delta = round2(current - previous);
   const positive = delta >= 0;
   return (
@@ -295,11 +309,13 @@ function SummaryCard({ title, current, previous }: { title: string; current: num
       <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted">{title}</p>
       <div className="mt-3 flex items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-3xl font-semibold text-accent">{formatNumber(current)}</p>
+          <p className="font-mono text-3xl font-semibold" style={{ color: currentColor }}>
+            {formatNumber(current)}
+          </p>
           <p className="mt-1 text-xs text-muted">Actual</p>
         </div>
         <div className="text-right">
-          <p className="font-mono text-xl font-semibold" style={{ color: PREVIOUS_COLOR }}>
+          <p className="font-mono text-xl font-semibold" style={{ color: previousColor }}>
             {formatNumber(previous)}
           </p>
           <p className="mt-1 text-xs text-muted">Temporada pasada</p>
@@ -336,14 +352,14 @@ function LeagueTab({ league, count }: { league: LeagueComparison; count: number 
     {
       key: "leader-current",
       label: "Líder actual",
-      color: CURRENT_COLOR,
+      color: LEADER_CURRENT_COLOR,
       dashed: true,
       values: league.current.points.map((point) => point.leaderTotal),
     },
     {
       key: "leader-previous",
       label: "Líder temporada pasada",
-      color: PREVIOUS_COLOR,
+      color: LEADER_PREVIOUS_COLOR,
       dashed: true,
       values: league.previous.points.map((point) => point.leaderTotal),
     },
@@ -372,8 +388,20 @@ function LeagueTab({ league, count }: { league: LeagueComparison; count: number 
         <ChartLegend lines={lines} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <SummaryCard title="Promedio a esta altura" current={current.avgTotal} previous={previous.avgTotal} />
-        <SummaryCard title="Líder a esta altura" current={current.leaderTotal} previous={previous.leaderTotal} />
+        <SummaryCard
+          title="Promedio a esta altura"
+          current={current.avgTotal}
+          previous={previous.avgTotal}
+          currentColor={CURRENT_COLOR}
+          previousColor={PREVIOUS_COLOR}
+        />
+        <SummaryCard
+          title="Líder a esta altura"
+          current={current.leaderTotal}
+          previous={previous.leaderTotal}
+          currentColor={LEADER_CURRENT_COLOR}
+          previousColor={LEADER_PREVIOUS_COLOR}
+        />
       </div>
     </div>
   );
@@ -435,12 +463,7 @@ function PersonTab({
           </label>
           <p className="font-mono text-xs text-muted">Fechas 1–{count}</p>
         </div>
-        <h2 className="text-lg font-bold">
-          {active.currentName}
-          {active.previousName ? (
-            <span className="text-muted"> · antes {active.previousName}</span>
-          ) : null}
-        </h2>
+        <h2 className="text-lg font-bold">{active.currentName}</h2>
         <ChartSvg
           lines={lines}
           count={count}
