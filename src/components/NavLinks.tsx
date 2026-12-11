@@ -8,6 +8,7 @@ const links = [
   ["/noticias", "Noticias"],
   ["/tabla", "Tabla"],
   ["/cortes", "Cortes"],
+  ["/comparativa", "Comparativa"],
 ] as const;
 
 export function NavLinks() {
