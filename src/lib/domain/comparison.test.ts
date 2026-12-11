@@ -22,9 +22,9 @@ const previous: SeasonSnapshot = {
 };
 
 const currentTeams = [
-  { id: "t1", name: "Ignacio Abboud" },
-  { id: "t2", name: "Agustín Di Nardo" },
-  { id: "t3", name: "Nuevo Jugador" },
+  { id: "t1", name: "Equipo Nacho", manager: "Ignacio Abboud" },
+  { id: "t2", name: "Equipo Checho", manager: "Agustín Di Nardo" },
+  { id: "t3", name: "Equipo Nuevo", manager: "Nuevo Jugador" },
 ];
 
 const currentMatchdays = [

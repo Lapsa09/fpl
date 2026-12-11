@@ -120,9 +120,10 @@ export function buildLeagueComparison(args: {
 /**
  * Empareja personas de la temporada actual con la pasada por nombre normalizado
  * o alias explícito, y arma las series acumuladas de cada par hasta N fechas.
+ * El match se hace por nombre de participante (manager), no por nombre de equipo.
  */
 export function buildPersonComparisons(args: {
-  currentTeams: { id: string; name: string }[];
+  currentTeams: { id: string; name: string; manager: string }[];
   currentMatchdays: { points: { teamId: string; points: number }[] }[];
   previous: SeasonSnapshot;
   aliases: Record<string, string>;
@@ -136,7 +137,7 @@ export function buildPersonComparisons(args: {
     previousByName.set(normalizeName(team.name), team);
   }
 
-  // alias (nombre pasado normalizado) -> equipo pasado, indexado por nombre actual normalizado
+  // alias (nombre pasado normalizado) -> equipo pasado, indexado por nombre de participante actual normalizado
   const aliasToPrevious = new Map<string, SeasonTeam>();
   for (const [pastName, currentName] of Object.entries(args.aliases)) {
     const team = previousByName.get(normalizeName(pastName));
@@ -148,11 +149,11 @@ export function buildPersonComparisons(args: {
   const matchedPreviousIds = new Set<string>();
 
   for (const team of args.currentTeams) {
-    const key = normalizeName(team.name);
+    const key = normalizeName(team.manager);
     const previousTeam = previousByName.get(key) ?? aliasToPrevious.get(key);
 
     if (!previousTeam) {
-      onlyCurrent.push(team.name);
+      onlyCurrent.push(team.manager);
       continue;
     }
 
@@ -170,8 +171,8 @@ export function buildPersonComparisons(args: {
     }
 
     paired.push({
-      key,
-      currentName: team.name,
+      key: team.id,
+      currentName: team.manager,
       previousName: previousTeam.name,
       series,
     });
