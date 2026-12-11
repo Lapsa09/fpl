@@ -6,7 +6,7 @@ import type { LeagueComparison, LeagueSeries, PersonComparison } from "@/lib/dom
 const CURRENT_COLOR = "#2dd4ff";
 const PREVIOUS_COLOR = "#f472d0";
 const LEADER_CURRENT_COLOR = "#ffc21a";
-const LEADER_PREVIOUS_COLOR = "#ff8a5c";
+const LEADER_PREVIOUS_COLOR = "#00e676";
 const GRID_COLOR = "#c9b6ea";
 
 const CHART = { width: 720, height: 360, left: 56, right: 84, top: 24, bottom: 44 };
